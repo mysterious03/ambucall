@@ -1,0 +1,325 @@
+/* refined color palette & variables */
+:root {
+    --primary-red: #E53935;
+    --primary-hover: #D32F2F;
+    --bg-white: #FFFFFF;
+    --bg-gray: #F5F5F5;
+    --text-dark: #212121;
+    --text-muted: #757575;
+    --shadow-color: rgba(229, 57, 53, 0.3);
+    --gold: #FFD700;
+    --gold-dark: #B8860B;
+}
+
+/* global reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    /* Professional Government Gradient + Grid */
+    background-color: #f4f6f8;
+    background-image:
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.8) 0%, transparent 60%),
+        linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+    background-size: 100% 100%, 40px 40px, 40px 40px;
+    color: var(--text-dark);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* hero section */
+.hero {
+    margin-bottom: 2.5rem;
+}
+
+.title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+    text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
+}
+
+.subtitle {
+    font-size: 1.125rem;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    background: rgba(255, 255, 255, 0.6);
+    padding: 0.5rem;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+/* cta button */
+.cta-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary-red);
+    color: white;
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: 600;
+    padding: 1.25rem 2rem;
+    border-radius: 50px;
+    box-shadow: 0 4px 15px var(--shadow-color);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s;
+    width: 100%;
+    max-width: 350px;
+    animation: pulse 2s infinite;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.cta-button:hover,
+.cta-button:focus {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--shadow-color);
+}
+
+.cta-button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 10px var(--shadow-color);
+}
+
+.cta-button .icon {
+    margin-right: 0.75rem;
+    font-size: 1.75rem;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(229, 57, 53, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 15px rgba(229, 57, 53, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(229, 57, 53, 0);
+    }
+}
+
+.desktop-hint {
+    display: none;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.8);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+}
+
+/* trust indicators */
+.trust-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.6);
+    padding: 0.5rem;
+    border-radius: 12px;
+}
+
+.feature-icon {
+    font-size: 1.5rem;
+    background-color: white;
+    width: 3rem;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.feature p {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+footer {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* animations classes */
+.fade-in {
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeIn 0.8s ease forwards;
+}
+
+.delay-1 {
+    animation-delay: 0.2s;
+}
+
+.delay-2 {
+    animation-delay: 0.4s;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- 3D GOVERNMENT LOGO --- */
+.background-container {
+    position: fixed;
+    top: 20%;
+    /* Position behind content but visible */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 300px;
+    z-index: 0;
+    pointer-events: none;
+    perspective: 1000px;
+}
+
+.logo-3d-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: floatAndSpin 8s ease-in-out infinite;
+}
+
+.logo-coin {
+    width: 200px;
+    height: 200px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform-style: preserve-3d;
+    transform: translate(-50%, -50%);
+    animation: rotate3D 10s linear infinite;
+}
+
+.logo-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-color: #fff;
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg');
+    background-size: 70%;
+    background-position: center;
+    background-repeat: no-repeat;
+    backface-visibility: hidden;
+    border: 5px solid var(--gold);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.logo-face.front {
+    transform: translateZ(10px);
+}
+
+.logo-face.back {
+    transform: rotateY(180deg) translateZ(10px);
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg');
+    /* Reuse same emblem for back */
+}
+
+/* Creating the 'thickness' of the coin */
+.logo-edge {
+    position: absolute;
+    width: 10px;
+    /* Thickness */
+    height: 100%;
+    /* Height needs adjustment for circle approximation */
+    background: var(--gold-dark);
+    left: 50%;
+    top: 0;
+    transform-origin: center;
+    transform: rotateY(90deg) rotateX(calc(var(--i) * 22.5deg)) translateZ(98px);
+    /* 100px radius - half thickness */
+    width: 40px;
+    /* Segment width */
+    height: 20px;
+    /* Segment height */
+    opacity: 0;
+    /* Hiding complex edges for performance, relying on 2 faaces for now */
+}
+
+/* Simplified animation */
+@keyframes rotate3D {
+    0% {
+        transform: translate(-50%, -50%) rotateY(0deg);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) rotateY(360deg);
+    }
+}
+
+@keyframes floatAndSpin {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* Desktop Logic */
+@media (min-width: 768px) {
+    .container {
+        padding: 4rem 2rem;
+    }
+
+    .title {
+        font-size: 3rem;
+    }
+
+    .background-container {
+        width: 500px;
+        height: 500px;
+        top: 15%;
+        opacity: 0.5;
+    }
+
+    .logo-coin {
+        width: 400px;
+        height: 400px;
+    }
+}
